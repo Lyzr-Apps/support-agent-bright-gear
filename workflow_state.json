@@ -1,0 +1,37 @@
+{
+  "workflow_id": "customer_support_chatbot",
+  "workflow_name": "Customer Support Chatbot",
+  "status": "completed",
+  "created_at": "2026-01-22T00:00:00Z",
+  "updated_at": "2026-01-22T00:00:00Z",
+  "agents": {
+    "customer_support_agent": {
+      "agent_id": "6971e6171d92f5e2dd22c44b",
+      "name": "Customer Support Agent",
+      "status": "active",
+      "type": "single",
+      "has_knowledge_base": true,
+      "rag_id": "6971e60842263af0ef9d46d5",
+      "rag_name": "websiteknowledgebase6ugz",
+      "response_schema_saved": true,
+      "response_schema_tested": true
+    }
+  },
+  "knowledge_bases": {
+    "website_knowledge_base": {
+      "rag_id": "6971e60842263af0ef9d46d5",
+      "rag_name": "websiteknowledgebase6ugz",
+      "name": "Website Knowledge Base",
+      "status": "active",
+      "files_ingested": 0,
+      "websites_crawled": 0
+    }
+  },
+  "completion_summary": {
+    "total_agents": 1,
+    "agents_created": 1,
+    "knowledge_bases_created": 1,
+    "response_schemas_saved": 1,
+    "all_agents_tested": true
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "workflow_id": "customer_support_chatbot",
+  "workflow_name": "Customer Support Chatbot",
+  "workflow_type": "single_agent_with_kb",
+  "created_at": "2026-01-22T00:00:00Z",
+  "nodes": [
+    {
+      "id": "user_input",
+      "type": "Input",
+      "label": "Customer Query",
+      "nodeCategory": "input",
+      "position": {
+        "x": 100,
+        "y": 200
+      }
+    },
+    {
+      "id": "support_agent",
+      "type": "Agent",
+      "label": "Customer Support Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6971e6171d92f5e2dd22c44b",
+      "agent_name": "Customer Support Agent",
+      "has_knowledge_base": true,
+      "rag_id": "6971e60842263af0ef9d46d5",
+      "rag_name": "websiteknowledgebase6ugz",
+      "position": {
+        "x": 400,
+        "y": 200
+      }
+    },
+    {
+      "id": "response_output",
+      "type": "Output",
+      "label": "Support Response",
+      "nodeCategory": "end",
+      "position": {
+        "x": 700,
+        "y": 200
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "user_input",
+      "target": "support_agent"
+    },
+    {
+      "source": "support_agent",
+      "target": "response_output"
+    }
+  ],
+  "agents": [
+    {
+      "agent_id": "6971e6171d92f5e2dd22c44b",
+      "name": "Customer Support Agent",
+      "type": "single",
+      "description": "Answers customer queries by searching website content, maintains conversation context, provides helpful and accurate responses based on company documentation",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "has_knowledge_base": true,
+      "rag_id": "6971e60842263af0ef9d46d5",
+      "rag_name": "websiteknowledgebase6ugz",
+      "response_schema_file": "response_schemas/customer_support_agent_response.json"
+    }
+  ],
+  "knowledge_bases": [
+    {
+      "rag_id": "6971e60842263af0ef9d46d5",
+      "rag_name": "websiteknowledgebase6ugz",
+      "name": "Website Knowledge Base",
+      "description": "Customer support knowledge base containing website content, FAQs, documentation, product info, and policies"
+    }
+  ]
+}
